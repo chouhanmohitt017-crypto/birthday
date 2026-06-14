@@ -1,0 +1,462 @@
+photo1.jpeg
+photo2.jpeg
+photo3.jpeg
+photo4.jpeg
+photo.jpeg
+music.mp3
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Madamji ❤️</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4, #ffd1ff);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* Floating Hearts */
+        .hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            font-size: 20px;
+            animation: floatUp linear infinite;
+            opacity: .7;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-120vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, .95);
+            padding: 30px;
+            border-radius: 25px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, .15);
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            color: #ff4081;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .typewriter {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #d63384;
+            min-height: 60px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            background: #ff4081;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 8px;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Countdown */
+        .countdown {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .box {
+            background: #fff0f6;
+            padding: 15px;
+            border-radius: 15px;
+        }
+
+        .box span {
+            display: block;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ff4081;
+        }
+
+        /* Gallery */
+        .section {
+            padding: 60px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: #ff4081;
+            margin-bottom: 30px;
+        }
+
+        .slider {
+            max-width: 700px;
+            margin: auto;
+            position: relative;
+        }
+
+        .slider img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .2);
+        }
+
+        /* Note */
+        .note {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            line-height: 2;
+            font-size: 18px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .15);
+        }
+
+        /* Cake */
+        .cake-wrap {
+            text-align: center;
+            padding: 50px 0;
+        }
+
+        .cake {
+            font-size: 120px;
+            animation: bounce 1.5s infinite;
+        }
+
+        @keyframes bounce {
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 22px;
+            font-weight: 600;
+            color: #d63384;
+        }
+
+        @media(max-width:768px) {
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .slider img {
+                height: 300px;
+            }
+
+            .countdown {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .note {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="hearts"></div>
+
+    <section class="hero">
+        <div class="card">
+
+            <h1>🎂 Happy Birthday Madamji 🥰❤️</h1>
+
+            <p class="subtitle">
+                A special surprise made with lots of love by your Kuchupuchu 💖
+            </p>
+
+            <div class="typewriter" id="typewriter"></div>
+
+            <button class="btn" onclick="playMusic()">🎵 Play Our Song</button>
+            <button class="btn" onclick="blastConfetti()">🎉 Celebrate</button>
+
+            <audio id="music" src="music.mp3"></audio>
+
+            <div class="countdown">
+
+                <div class="box">
+                    <span id="days">0</span>
+                    Days
+                </div>
+
+                <div class="box">
+                    <span id="hours">0</span>
+                    Hours
+                </div>
+
+                <div class="box">
+                    <span id="minutes">0</span>
+                    Minutes
+                </div>
+
+                <div class="box">
+                    <span id="seconds">0</span>
+                    Seconds
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section">
+
+        <h2 class="section-title">📸 Beautiful Memories With My Madamji</h2>
+
+        <div class="slider">
+            <img id="sliderImg" src="photo1.jpeg">
+        </div>
+
+    </section>
+
+    <section class="section">
+
+        <h2 class="section-title">💌 A Special Note For My Madamji</h2>
+
+        <div class="note">
+
+            My dearest Madamji 🥰❤️,<br><br>
+
+            Today is not just your birthday, it is the celebration of the most beautiful person in my life. 🌹<br>
+
+            Your smile brightens my darkest days and your love fills my heart with happiness. 💖<br>
+
+            Thank you for always caring for me, supporting me, and making every moment special. 🤗<br>
+
+            You are the reason behind so many of my smiles and my favorite part of every day. ✨<br>
+
+            Your kindness, innocence, and beautiful heart make you truly one of a kind. 🌸<br>
+
+            Every memory with you is precious and every moment with you feels magical. 💕<br>
+
+            I pray that your life is always filled with happiness, success, peace, and endless smiles. 🎂❤️<br>
+
+            May all your dreams come true and may this year bring you everything you deserve. 🌟<br>
+
+            No matter what happens, you will always have a special place in my heart. 💞<br>
+
+            I love you more than words can ever explain, Madamji. 🥰❤️<br><br>
+
+            Forever Yours,<br>
+            <b>💖 Your Kuchupuchu 💖</b>
+
+        </div>
+
+    </section>
+
+    <section class="section cake-wrap">
+
+        <h2 class="section-title">🎉 Birthday Celebration 🎉</h2>
+
+        <div class="cake">🎂</div>
+
+        <button class="btn" onclick="blastConfetti()">
+            🎊 Tap For More Confetti
+        </button>
+
+    </section>
+
+    <div class="footer">
+        ❤️ Happy Birthday Madamji ❤️<br>
+        🥰 By Your Kuchupuchu 🥰
+    </div>
+
+    <script>
+
+        /* TYPEWRITER */
+
+        const text =
+            "Madamji ❤️, you are my happiness, my comfort, my favorite person and my forever reason to smile 🥰";
+
+        let i = 0;
+
+        function typeWriter() {
+            if (i < text.length) {
+                document.getElementById("typewriter").innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 60);
+            }
+        }
+
+        typeWriter();
+
+        /* MUSIC */
+
+        function playMusic() {
+            document.getElementById("music").play();
+        }
+
+        /* COUNTDOWN */
+
+        const birthday =
+            new Date("June 17, 2026 00:00:00").getTime();
+
+        setInterval(() => {
+
+            const now = new Date().getTime();
+            const gap = birthday - now;
+
+            const days = Math.floor(gap / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((gap % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((gap % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((gap % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days;
+            document.getElementById("hours").innerText = hours;
+            document.getElementById("minutes").innerText = minutes;
+            document.getElementById("seconds").innerText = seconds;
+
+        }, 1000);
+
+        /* SLIDER */
+
+        const photos = [
+            "photo1.jpeg",
+            "photo2.jpeg",
+            "photo3.jpeg",
+            "photo4.jpeg"
+        ];
+
+        let current = 0;
+
+        setInterval(() => {
+            current = (current + 1) % photos.length;
+            document.getElementById("sliderImg").src = photos[current];
+        }, 3000);
+
+        /* CONFETTI */
+
+        function blastConfetti() {
+
+            confetti({
+                particleCount: 250,
+                spread: 180,
+                origin: { y: 0.6 }
+            });
+
+        }
+
+        setInterval(() => {
+            confetti({
+                particleCount: 60,
+                spread: 100,
+                origin: { x: Math.random(), y: Math.random() - 0.2 }
+            });
+        }, 4000);
+
+        /* HEARTS */
+
+        function createHeart() {
+
+            const heart = document.createElement("div");
+
+            heart.classList.add("heart");
+
+            heart.innerHTML = ["💖", "💕", "❤️", "💗", "💘"][Math.floor(Math.random() * 5)];
+
+            heart.style.left = Math.random() * 100 + "vw";
+
+            heart.style.animationDuration =
+                (Math.random() * 5 + 5) + "s";
+
+            heart.style.fontSize =
+                (Math.random() * 20 + 15) + "px";
+
+            document.querySelector(".hearts")
+                .appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 10000);
+
+        }
+
+        setInterval(createHeart, 300);
+
+        window.onload = blastConfetti;
+
+    </script>
+
+</body>
+
+</html>
